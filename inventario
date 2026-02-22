@@ -4,7 +4,7 @@ import os
 class Producto:
     """
     Clase que representa un producto.
-    Se aplica encapsulación usando atributos privados.
+    Aplica encapsulación mediante atributos privados.
     """
 
     def __init__(self, id_producto, nombre, cantidad, precio):
@@ -58,19 +58,18 @@ class Inventario:
         """
         Carga productos desde el archivo.
         Si el archivo no existe, lo crea automáticamente.
-        Maneja posibles errores de lectura.
         """
         try:
             if not os.path.exists(self.archivo):
-                # Crear archivo si no existe
                 with open(self.archivo, "w") as f:
                     pass
-                print("📁 Archivo de inventario creado automáticamente.")
+                print("Archivo de inventario creado automáticamente.")
 
             with open(self.archivo, "r") as f:
                 for linea in f:
                     try:
                         datos = linea.strip().split(",")
+
                         if len(datos) != 4:
                             raise ValueError("Formato incorrecto")
 
@@ -84,33 +83,32 @@ class Inventario:
                         self.productos[id_producto] = producto
 
                     except ValueError:
-                        print("⚠ Línea corrupta detectada y omitida.")
+                        print("Linea corrupta detectada y omitida.")
 
         except PermissionError:
-            print("❌ No tienes permisos para leer el archivo.")
+            print("Error: No tienes permisos para leer el archivo.")
 
     def guardar_en_archivo(self):
         """
         Guarda todos los productos actuales en el archivo.
-        Maneja errores de escritura.
         """
         try:
             with open(self.archivo, "w") as f:
                 for producto in self.productos.values():
                     f.write(str(producto) + "\n")
 
-            print("💾 Inventario guardado correctamente.")
+            print("Inventario guardado correctamente.")
 
         except PermissionError:
-            print("❌ No tienes permisos para escribir en el archivo.")
+            print("Error: No tienes permisos para escribir en el archivo.")
 
     def añadir_producto(self, producto):
         if producto.get_id() in self.productos:
-            print("❌ El producto ya existe.")
+            print("Error: El producto ya existe.")
         else:
             self.productos[producto.get_id()] = producto
             self.guardar_en_archivo()
-            print("✅ Producto añadido exitosamente.")
+            print("Producto añadido exitosamente.")
 
     def actualizar_producto(self, id_producto, nombre, cantidad, precio):
         if id_producto in self.productos:
@@ -119,17 +117,17 @@ class Inventario:
             producto.set_cantidad(cantidad)
             producto.set_precio(precio)
             self.guardar_en_archivo()
-            print("✅ Producto actualizado correctamente.")
+            print("Producto actualizado correctamente.")
         else:
-            print("❌ Producto no encontrado.")
+            print("Error: Producto no encontrado.")
 
     def eliminar_producto(self, id_producto):
         if id_producto in self.productos:
             del self.productos[id_producto]
             self.guardar_en_archivo()
-            print("✅ Producto eliminado correctamente.")
+            print("Producto eliminado correctamente.")
         else:
-            print("❌ Producto no encontrado.")
+            print("Error: Producto no encontrado.")
 
     def buscar_producto(self, id_producto):
         if id_producto in self.productos:
@@ -140,11 +138,11 @@ class Inventario:
             print(f"Cantidad: {p.get_cantidad()}")
             print(f"Precio: ${p.get_precio():.2f}")
         else:
-            print("❌ Producto no encontrado.")
+            print("Error: Producto no encontrado.")
 
     def mostrar_inventario(self):
         if not self.productos:
-            print("📦 Inventario vacío.")
+            print("Inventario vacio.")
         else:
             print("\n=== INVENTARIO ACTUAL ===")
             for p in self.productos.values():
@@ -166,7 +164,7 @@ def menu():
         print("5. Mostrar inventario")
         print("6. Salir")
 
-        opcion = input("Seleccione una opción: ")
+        opcion = input("Seleccione una opcion: ")
 
         try:
             if opcion == "1":
@@ -198,14 +196,14 @@ def menu():
                 inventario.mostrar_inventario()
 
             elif opcion == "6":
-                print("👋 Saliendo del sistema...")
+                print("Saliendo del sistema...")
                 break
 
             else:
-                print("❌ Opción inválida.")
+                print("Error: Opcion invalida.")
 
         except ValueError:
-            print("❌ Error: Debe ingresar valores numéricos válidos para cantidad y precio.")
+            print("Error: Debe ingresar valores numericos validos para cantidad y precio.")
 
 
 if __name__ == "__main__":
